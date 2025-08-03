@@ -1,0 +1,82 @@
+﻿@model EmployeeModel
+
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header text-center text-uppercase bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-person-lines-fill"></i> Employee Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+
+                    @* Employee ID *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Employee ID</div>
+                        <div class="col-md-8">@Model.EmplyeeID</div>
+                    </div>
+
+                    @* First Name *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">First Name</div>
+                        <div class="col-md-8">@Model.FirstName</div>
+                    </div>
+
+                    @* Last Name *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Last Name</div>
+                        <div class="col-md-8">@Model.LastName</div>
+                    </div>
+
+                    @* Position *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Position</div>
+                        <div class="col-md-8">@Model.Position</div>
+                    </div>
+
+                    @* Department *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Department</div>
+                        <div class="col-md-8">@Model.Department</div>
+                    </div>
+
+                    @* Date Of Hire *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Date Of Hire</div>
+                        <div class="col-md-8">@Model.DateOfHire.ToString("dd-MM-yyyy")</div>
+                    </div>
+
+                    @* Created On *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Created On</div>
+                        <div class="col-md-8">@Model.CreatedOn.ToString("dd-MM-yyyy HH:mm")</div>
+                    </div>
+
+                    @* Created By *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Created By</div>
+                        <div class="col-md-8">@(!string.IsNullOrEmpty(Model.CreatedBy) ? Model.CreatedBy : "NA")</div>
+                    </div>
+
+                    @* Modified On *@
+                    <div class="row mb-2">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Modified On</div>
+                        <div class="col-md-8">@((Model.ModifitedOn == DateTime.MinValue) ? "NA" : Model.ModifitedOn.ToString("dd-MM-yyyy HH:mm"))</div>
+                    </div>
+
+                    @* Modified By *@
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-end fw-bold text-uppercase">Modified By</div>
+                        <div class="col-md-8">@(!string.IsNullOrEmpty(Model.ModifitedBy) ? Model.ModifitedBy : "NA")</div>
+                    </div>
+
+                    <div class="text-center">
+                        <a asp-controller="Employee" asp-action="Index" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left-circle"></i> Back
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
